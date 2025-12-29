@@ -1,32 +1,32 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine. InputSystem; //Vi skal bruge "InputSystem" libary
+using UnityEngine. InputSystem; //Uden at bruge denne kan vi ikke få fat i vores Input system
 
 public class playerMovement : MonoBehaviour
 {
-    private Vector2 movement; //Vi vil gemme det "Vector2" der kommer ind når brugeren trykker på WSAD ind på movement
-    private Rigidbody2D myBody; //Det rigidbody vi vil flytte rundt.
-    private Animator myAnimator; //Vi laver en animator variable så vi kan pille ved den i koden
+    private Vector2 movement; //Vi laver en vector2 der kan holde på vores input fra WASD
+    private Rigidbody2D myBody; //Vi laver en rigidbody2D variable så vi kan pille ved den i koden
+    private Animator myAnimator; //En Animator variable så vi kan pille ved animationer i koden
 
-    [SerializeField] private int speed = 5; // Den hastighed vores human skal flyttes rundt
+    [SerializeField] private int speed = 5; //Hastigheden vi bevæger os med
 
-    private void Awake() // Awake køre kun engang når program starter
+    private void Awake() //Awake er den første funktion der kører når scriptet bliver aktiveret
     {
-        myBody = GetComponent<Rigidbody2D>(); // Vi sætter myBody rigidbody til rigidbody på den gameobject vi sidder på
-        myAnimator = GetComponent<Animator>(); //Vi vil lege med den animator den sidder på vores gameobject så derfor
+        myBody = GetComponent<Rigidbody2D>(); //Vi skal bruge den rigidbody2D der sidder på vores gameobject
+        myAnimator = GetComponent<Animator>(); //Vi skal også bruge den Animator der sidder på vores gameobject
     }
 
-    private void OnMovement(InputValue value) //Vi laver en function der holder øje med vores Input systems value
+    private void OnMovement(InputValue value) //Her leder vi efter input fra vores Input Action
     {
-        movement = value.Get<Vector2>(); //Movement bliver sat til vector2 fra vores Input Action når brugeren trykker WASD
+        movement = value.Get<Vector2>(); //Movement vector2en sætter vi til at være den vector2 vi får fra vores Input Action
 
         if (movement.x != 0 || movement.y != 0)
         {
             myAnimator.SetFloat("x", movement.x);
             myAnimator.SetFloat("y", movement.y);
 
-            myAnimator.SetBool("isWalking", true);
+            myAnimator.SetBool("isWalking", true); //Hvis vi bevæger os sætter vi isWalking til true, ellers false
         }
         else
         {
@@ -34,8 +34,8 @@ public class playerMovement : MonoBehaviour
         }
     }
 
-    private void FixedUpdate() //FixedUpdate er mere effectiv end update når det kommer til even based ting som flytning
+    private void FixedUpdate() //FixedUpdate er god til fysik opdateringer
     {
-        myBody.linearVelocity = movement * speed; //Vi sætter velocity af vores rigidbody2D i den hastighed vi har sat
+        myBody.linearVelocity = movement * speed; //Her sætter vi hastigheden til at være vores input gange med hastigheden
     }
 }
